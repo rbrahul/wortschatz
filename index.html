@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png"><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#ffffff">
+  <title>Vocabulary Pro</title>
+  <script type="module" crossorigin src="./assets/index-DZCAr3vJ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BS4cEUEA.css">
+<script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+<body>
+  <div id="rbvb-app" class="rbvb-app rbvb-theme-light">
+
+    <!-- Header -->
+    <header class="rbvb-header">
+      <div class="rbvb-header__brand">
+        <img class="rbvb-header__logo" src="./icons/icon-192.png" alt="" aria-hidden="true">
+        <span class="rbvb-header__name">Vocabulary Pro</span>
+      </div>
+      <button class="rbvb-icon-btn" id="rbvb-theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        <svg class="rbvb-icon" id="rbvb-theme-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Layout -->
+    <div class="rbvb-layout" id="rbvb-layout">
+
+      <!-- Sidebar -->
+      <aside class="rbvb-sidebar" id="rbvb-sidebar" aria-label="Filters">
+        <div class="rbvb-sidebar__inner rbvb-scrollable">
+          <div class="rbvb-sidebar__heading">
+            <span>Filters</span>
+            <button class="rbvb-btn rbvb-btn--ghost rbvb-sidebar__close" id="rbvb-sidebar-close">✕</button>
+          </div>
+          <div class="rbvb-field">
+            <label class="rbvb-label" for="rbvb-filter-lang-from">Language</label>
+            <select class="rbvb-select" id="rbvb-filter-lang-from"></select>
+          </div>
+          <div class="rbvb-field">
+            <label class="rbvb-label" for="rbvb-filter-lang-to">Translation To</label>
+            <select class="rbvb-select" id="rbvb-filter-lang-to"></select>
+          </div>
+          <div class="rbvb-field">
+            <label class="rbvb-label" for="rbvb-filter-word">Word</label>
+            <input class="rbvb-input" id="rbvb-filter-word" type="text" placeholder="Search…">
+          </div>
+          <div class="rbvb-field">
+            <label class="rbvb-label" for="rbvb-filter-level">Level</label>
+            <select class="rbvb-select" id="rbvb-filter-level"></select>
+          </div>
+          <div class="rbvb-field">
+            <span class="rbvb-label" id="rbvb-filter-color-label">Color Code</span>
+            <div class="rbvb-color-picker rbvb-filter-color-picker" id="rbvb-filter-color-picker">
+              <button type="button" class="rbvb-color-trigger rbvb-filter-color-trigger"
+                      data-action="filter-color-toggle" aria-haspopup="menu" aria-expanded="false"
+                      aria-labelledby="rbvb-filter-color-label rbvb-filter-color-value">
+                <span class="rbvb-color-dot" data-color-code="" aria-hidden="true"></span>
+                <span id="rbvb-filter-color-value">All Colors</span>
+                <span class="rbvb-filter-color-caret" aria-hidden="true"></span>
+              </button>
+              <div class="rbvb-color-menu" role="menu" hidden></div>
+            </div>
+          </div>
+          <div class="rbvb-field rbvb-filter-switch-field">
+            <div class="rbvb-filter-switch-copy">
+              <span class="rbvb-filter-switch-label" id="rbvb-filter-bookmarked-label">Bookmarked only</span>
+            </div>
+            <button class="rbvb-switch" id="rbvb-filter-bookmarked" type="button" role="switch"
+                  aria-checked="false" aria-labelledby="rbvb-filter-bookmarked-label">
+              <span class="rbvb-switch__thumb" aria-hidden="true"></span>
+            </button>
+          </div>
+          <button class="rbvb-btn rbvb-btn--secondary rbvb-sidebar__reset" id="rbvb-filter-reset">
+            Reset Filters
+          </button>
+          <button class="rbvb-btn rbvb-btn--primary rbvb-sidebar__done" id="rbvb-sidebar-done">
+            Done
+          </button>
+        </div>
+      </aside>
+
+      <div class="rbvb-backdrop rbvb-hidden" id="rbvb-backdrop"></div>
+
+      <!-- Main -->
+      <main class="rbvb-main">
+        <div class="rbvb-toolbar">
+          <div class="rbvb-toolbar__left">
+            <div class="rbvb-toolbar__overview">
+              <span class="rbvb-toolbar__count" id="rbvb-word-count"></span>
+              <span class="rbvb-toolbar__divider" aria-hidden="true"></span>
+              <div class="rbvb-toolbar__sort">
+                <label class="rbvb-label rbvb-toolbar__sort-label" for="rbvb-sort-order">Sort by</label>
+                <select class="rbvb-select rbvb-toolbar__sort-select" id="rbvb-sort-order">
+                  <option value="storage">Storage Order</option>
+                  <option value="alphabetical">Alphabetical (A–Z)</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="newest">Newest First</option>
+                  <option value="updated">Recently Updated First</option>
+                </select>
+              </div>
+            </div>
+            <div class="rbvb-toolbar__row-nav">
+              <button class="rbvb-icon-btn" id="rbvb-row-first" title="First row (Ctrl/Cmd + ↑)" aria-label="First row">
+                <svg class="rbvb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"/>
+                </svg>
+              </button>
+              <button class="rbvb-icon-btn" id="rbvb-row-last" title="Last row (Ctrl/Cmd + ↓)" aria-label="Last row">
+                <svg class="rbvb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M5.59 7.41L10.18 12l-4.59-4.59L7 18l6-6-6-6zM16 6h2v12h-2z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="rbvb-toolbar__right">
+            <button class="rbvb-icon-btn rbvb-toolbar__filter-btn" id="rbvb-filter-toggle" title="Toggle filters" aria-label="Toggle filters" aria-controls="rbvb-sidebar" aria-expanded="false">
+              <svg class="rbvb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/>
+              </svg>
+            </button>
+            <button class="rbvb-btn rbvb-btn--danger" id="rbvb-delete-selected-btn" hidden>
+              <svg class="rbvb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+              </svg>
+              Delete Selected (<span id="rbvb-selected-count">0</span>)
+            </button>
+            <button class="rbvb-btn rbvb-btn--secondary" id="rbvb-add-vocab-btn" title="Add a vocabulary entry">
+              <svg class="rbvb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+              <span class="rbvb-toolbar__label-full">Add Vocabulary</span>
+              <span class="rbvb-toolbar__label-compact">Add</span>
+            </button>
+            <button class="rbvb-btn rbvb-btn--secondary" id="rbvb-export-btn" title="Export all vocabularies to a JSON file" aria-label="Export vocabularies">
+              <svg class="rbvb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+              </svg>
+              Export
+            </button>
+            <button class="rbvb-btn rbvb-btn--secondary" id="rbvb-import-btn" title="Import vocabularies from a JSON file (merges with existing)" aria-label="Import vocabularies">
+              <svg class="rbvb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5v-2z"/>
+              </svg>
+              Import
+            </button>
+            <input type="file" id="rbvb-import-input" accept=".json" style="display:none" aria-hidden="true">
+            <button class="rbvb-btn rbvb-btn--secondary" id="rbvb-flashcard-btn" title="Open Flash Cards View" aria-label="Open Flash Cards View" disabled>
+              <svg class="rbvb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 3h18v15H3V3zm2 2v11h14V5H5z"/>
+                <path d="M10 18v2H7v2h10v-2h-3v-2z"/>
+                <text x="12" y="13.5" text-anchor="middle" font-size="9" font-family="sans-serif" font-weight="700">A</text>
+              </svg>
+              <span class="rbvb-toolbar__label-full">Flash Cards</span>
+              <span class="rbvb-toolbar__label-compact">Cards</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rbvb-table-container rbvb-scrollable" id="rbvb-table-container">
+
+        <!-- Onboarding (shown only when vocabulary list is empty) -->
+        <div class="rbvb-onboarding" id="rbvb-onboarding" hidden>
+          <div class="rbvb-onboarding__hero">
+            <img class="rbvb-onboarding__hero-icon" src="./icons/icon-192.png" alt="" aria-hidden="true">
+            <h1 class="rbvb-onboarding__title">Welcome to Vocabulary Pro</h1>
+            <p class="rbvb-onboarding__subtitle">Your personal vocabulary bank — save words as you browse and study them anytime.</p>
+          </div>
+          <div class="rbvb-onboarding__cards">
+
+            <div class="rbvb-onboarding__card">
+              <div class="rbvb-onboarding__card-step">1</div>
+              <div class="rbvb-onboarding__card-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                </svg>
+              </div>
+              <h3 class="rbvb-onboarding__card-title">Grab words from any page</h3>
+              <p class="rbvb-onboarding__card-desc">Right-click anywhere on a webpage and choose <strong>"Grab vocabulary from page"</strong> to bulk-collect all words in one go.</p>
+            </div>
+
+            <div class="rbvb-onboarding__card">
+              <div class="rbvb-onboarding__card-step">2</div>
+              <div class="rbvb-onboarding__card-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M9.6 13.5h4.8L12 7l-2.4 6.5zM11 3L5.5 17h2.25l1.12-3h6.26l1.12 3H18.5L13 3h-2z"/>
+                </svg>
+              </div>
+              <h3 class="rbvb-onboarding__card-title">Add a single word instantly</h3>
+              <p class="rbvb-onboarding__card-desc">Select or double-click any word on a webpage — a quick-add popup appears so you can save it with translations and notes.</p>
+            </div>
+
+            <div class="rbvb-onboarding__card rbvb-onboarding__card--cta">
+              <div class="rbvb-onboarding__card-step">3</div>
+              <div class="rbvb-onboarding__card-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5v-2z"/>
+                </svg>
+              </div>
+              <h3 class="rbvb-onboarding__card-title">Already have a vocabulary file?</h3>
+              <p class="rbvb-onboarding__card-desc">Import a previously exported JSON file to restore your collection in seconds.</p>
+              <button class="rbvb-btn rbvb-btn--primary rbvb-onboarding__import-btn" id="rbvb-onboarding-import-btn">
+                <svg class="rbvb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5v-2z"/>
+                </svg>
+                Import File
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+          <table class="rbvb-vocab-table" id="rbvb-vocab-table" aria-label="Vocabulary list">
+            <thead>
+              <tr>
+                <th class="rbvb-th-check">
+                  <input type="checkbox" class="rbvb-checkbox" id="rbvb-select-all" aria-label="Select all rows">
+                </th>
+                <th class="rbvb-th-index">#</th>
+                <th>
+                  <div class="rbvb-vocab-th-content">
+                    <span>Word</span>
+                    <button class="rbvb-switch rbvb-column-recall-switch" id="rbvb-blur-word-toggle" type="button"
+                            role="switch" aria-checked="false" aria-label="Blur Word column" title="Blur Word column">
+                      <span class="rbvb-switch__thumb" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </th>
+                <th>
+                  <div class="rbvb-vocab-th-content">
+                    <span>Meaning</span>
+                    <button class="rbvb-switch rbvb-column-recall-switch" id="rbvb-blur-meaning-toggle" type="button"
+                            role="switch" aria-checked="false" aria-label="Blur Meaning column" title="Blur Meaning column">
+                      <span class="rbvb-switch__thumb" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </th>
+                <th class="rbvb-th-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rbvb-tbody"></tbody>
+          </table>
+          <div class="rbvb-empty" id="rbvb-empty" hidden>
+            <p>No vocabulary found.</p>
+            <p class="rbvb-empty__hint">Add words by selecting text on any page or using the context menu.</p>
+          </div>
+        </div>
+      </main>
+
+      <!-- Detail Panel -->
+      <aside class="rbvb-detail" id="rbvb-detail" aria-label="Word detail">
+        <div class="rbvb-detail__header" id="rbvb-detail-header">
+          <button class="rbvb-icon-btn" id="rbvb-detail-close" title="Close" aria-label="Close panel">
+            <svg class="rbvb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="rbvb-detail__inner rbvb-scrollable" id="rbvb-detail-inner"></div>
+      </aside>
+
+    </div><!-- .rbvb-layout -->
+
+    <!-- Flash Card View -->
+    <div class="rbvb-fc-view" id="rbvb-fc-view" hidden>
+      <div class="rbvb-fc-header">
+        <button class="rbvb-btn rbvb-btn--ghost" id="rbvb-fc-listview">
+          <svg class="rbvb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/>
+          </svg>
+          List View
+        </button>
+        <span class="rbvb-fc-progress" id="rbvb-fc-progress"></span>
+      </div>
+      <div class="rbvb-fc-stage">
+        <div class="rbvb-fc-card" id="rbvb-fc-card">
+          <div class="rbvb-fc-card__front" id="rbvb-fc-front">
+            <div class="rbvb-fc-card__word" id="rbvb-fc-word"></div>
+            <div class="rbvb-fc-card__hint">tap to reveal</div>
+          </div>
+          <div class="rbvb-fc-card__back" id="rbvb-fc-back"></div>
+        </div>
+      </div>
+      <div class="rbvb-fc-nav">
+        <button class="rbvb-btn rbvb-btn--secondary" id="rbvb-fc-first" title="First card (Ctrl/Cmd + ↑)">⇤ First</button>
+        <button class="rbvb-btn rbvb-btn--secondary" id="rbvb-fc-prev">← Prev</button>
+        <button class="rbvb-btn rbvb-btn--primary"   id="rbvb-fc-next">Next →</button>
+        <button class="rbvb-btn rbvb-btn--secondary" id="rbvb-fc-last" title="Last card (Ctrl/Cmd + ↓)">Last ⇥</button>
+      </div>
+    </div>
+
+    <!-- Toast container -->
+    <div class="rbvb-toast-container" id="rbvb-toast-container" aria-live="polite"></div>
+
+    <!-- Confirm Modal -->
+    <div class="rbvb-modal-overlay rbvb-hidden" id="rbvb-modal-overlay" role="dialog" aria-modal="true">
+      <div class="rbvb-modal">
+        <div class="rbvb-modal__title" id="rbvb-modal-title"></div>
+        <div class="rbvb-modal__body"  id="rbvb-modal-body"></div>
+        <div class="rbvb-modal__actions">
+          <button class="rbvb-btn rbvb-btn--secondary" id="rbvb-modal-cancel">Cancel</button>
+          <button class="rbvb-btn rbvb-btn--danger"    id="rbvb-modal-confirm">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- #rbvb-app -->
+  <div class="rbvb-row-loading-overlay" id="rbvb-row-loading" role="status" aria-live="polite" hidden>
+    <div class="rbvb-row-loading-overlay__content">
+      <span class="rbvb-row-loading-overlay__spinner" aria-hidden="true"></span>
+      <span id="rbvb-row-loading-text">Loading rows…</span>
+    </div>
+  </div>
+</body>
+</html>
