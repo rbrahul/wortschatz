@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Vocabulary Pro"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#ffffff">
   <title>Vocabulary Pro</title>
-  <script type="module" crossorigin src="./assets/index-Dxtu4KoE.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DF4ayKTb.css">
+  <script type="module" crossorigin src="./assets/index-BXjnhPUo.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dxt0WLcU.css">
 <script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
 <body>
   <div id="rbvb-app" class="rbvb-app rbvb-theme-light">
@@ -71,11 +71,16 @@
               <span class="rbvb-switch__thumb" aria-hidden="true"></span>
             </button>
           </div>
+        </div>
+        <div class="rbvb-sidebar__footer">
           <button class="rbvb-btn rbvb-btn--secondary rbvb-sidebar__reset" id="rbvb-filter-reset">
             Reset Filters
           </button>
           <button class="rbvb-btn rbvb-btn--primary rbvb-sidebar__done" id="rbvb-sidebar-done">
             Done
+          </button>
+          <button type="button" class="rbvb-btn rbvb-btn--secondary rbvb-sidebar__logs" id="rbvb-runtime-log-btn" title="Open runtime logs" aria-label="Open runtime logs" aria-controls="rbvb-runtime-log-panel" aria-expanded="false">
+            Runtime Logs
           </button>
         </div>
       </aside>
@@ -292,6 +297,19 @@
         </div>
       </div>
     </div>
+
+    <section class="rbvb-runtime-log-panel rbvb-hidden" id="rbvb-runtime-log-panel" aria-label="Runtime error logs">
+    <header class="rbvb-runtime-log-panel__header">
+      <h2>Runtime Logs</h2>
+      <button type="button" class="rbvb-icon-btn" id="rbvb-runtime-log-close" title="Close logs" aria-label="Close logs">
+        <svg class="rbvb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </header>
+    <div class="rbvb-runtime-log-panel__body" id="rbvb-runtime-log-list"></div>
+      <footer class="rbvb-runtime-log-panel__footer">
+        <button type="button" class="rbvb-btn rbvb-btn--secondary" id="rbvb-runtime-log-clear">Clear Logs</button>
+      </footer>
+    </section>
 
   </div><!-- #rbvb-app -->
   <div class="rbvb-row-loading-overlay" id="rbvb-row-loading" role="status" aria-live="polite" hidden>
